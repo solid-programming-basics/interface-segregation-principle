@@ -14,19 +14,7 @@ class DeviceClient {
         for (OfficeDevice device : DEVICES) {
             System.out.println("Using device: " + device.getClass().getSimpleName());
 
-            if (device instanceof Printer || device instanceof MultiFunctionOfficeDevice) {
-                device.print("Document to print");
-            }
-
-            if (device instanceof Scanner || device instanceof MultiFunctionOfficeDevice) {
-                String scannedContent = device.scan();
-                System.out.println("Scanned content: " + scannedContent);
-            }
-
-            if (device instanceof MultiFunctionOfficeDevice) {
-                device.copy("Document to copy");
-                device.fax("Document to fax");
-            }
+            device.use("Document");
 
             System.out.println("----------------------");
         }

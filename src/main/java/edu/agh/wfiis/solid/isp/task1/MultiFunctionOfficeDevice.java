@@ -1,6 +1,6 @@
 package edu.agh.wfiis.solid.isp.task1;
 
-class MultiFunctionOfficeDevice implements OfficeDevice {
+class MultiFunctionOfficeDevice extends OfficeDevice implements Copying, Faxing, Printing, Scanning{
     @Override
     public void print(String document) {
         System.out.println("MultiFunctionDevice printing: " + document);
@@ -21,5 +21,13 @@ class MultiFunctionOfficeDevice implements OfficeDevice {
     @Override
     public void fax(String document) {
         System.out.println("MultiFunctionDevice sending fax: " + document);
+    }
+
+    @Override
+    public void use(String document){
+        print(document);
+        scan();
+        copy(document);
+        fax(document);
     }
 }

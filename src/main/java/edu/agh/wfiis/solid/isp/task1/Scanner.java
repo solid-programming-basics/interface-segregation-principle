@@ -1,11 +1,6 @@
 package edu.agh.wfiis.solid.isp.task1;
 
-class Scanner implements OfficeDevice {
-    @Override
-    public void print(String document) {
-        throw new UnsupportedOperationException("Scanner cannot print documents.");
-    }
-
+class Scanner extends OfficeDevice implements Scanning  {
     @Override
     public String scan() {
         String scannedContent = "Scanned content from Scanner.";
@@ -14,11 +9,9 @@ class Scanner implements OfficeDevice {
     }
 
     @Override
-    public void copy(String document) { throw new UnsupportedOperationException("Scanner cannot copy documents."); }
-
-    @Override
-    public void fax(String document) {
-        throw new UnsupportedOperationException("Scanner cannot fax documents.");
+    public void use(String document){
+        scan();
     }
+
 }
 
