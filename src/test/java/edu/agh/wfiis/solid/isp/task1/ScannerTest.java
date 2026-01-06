@@ -14,19 +14,4 @@ class ScannerTest {
         assertNotNull(scannedContent);
         assertEquals("Scanned content from Scanner.", scannedContent);
     }
-
-    @Test
-    void testScannerPrintThrowsException() {
-        assertThrows(UnsupportedOperationException.class, () -> underTest.print("Test document"));
-    }
-
-    @Test
-    void testScannerCopyThrowsException() {
-        assertThrows(UnsupportedOperationException.class, () -> underTest.copy("Test document"));
-    }
-
-    @Test
-    void testScannerFaxThrowsException() {
-        assertThrows(UnsupportedOperationException.class, () -> underTest.fax("Test document"));
-    }
 }
